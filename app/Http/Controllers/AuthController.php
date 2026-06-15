@@ -19,10 +19,6 @@ class AuthController extends Controller
         $credentials = $request->validate([
             'email' => ['required', 'email:filter'],
             'password' => ['required'],
-        ], [
-            'email.required' => 'O campo e-mail é obrigatório.',
-            'email.email' => 'O e-mail deve conter um domínio completo com um ponto (ex: usuario@dominio.com).',
-            'password.required' => 'O campo senha é obrigatório.',
         ]);
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
@@ -48,14 +44,6 @@ class AuthController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email:filter', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
-        ], [
-            'name.required' => 'O campo nome completo é obrigatório.',
-            'email.required' => 'O campo e-mail é obrigatório.',
-            'email.email' => 'O e-mail deve conter um domínio completo com um ponto (ex: usuario@dominio.com).',
-            'email.unique' => 'Este e-mail já está em uso.',
-            'password.required' => 'O campo senha é obrigatório.',
-            'password.min' => 'A senha deve ter pelo menos 8 caracteres.',
-            'password.confirmed' => 'A confirmação da senha não coincide.',
         ]);
 
         $user = User::create([

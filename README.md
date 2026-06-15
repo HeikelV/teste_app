@@ -90,6 +90,56 @@ php artisan serve
 ```
 O servidor será iniciado tipicamente em [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
+### Opção Alternativa: Executar com Docker (Laravel Sail)
+
+Se você possui apenas o **Docker** instalado em sua máquina (sem PHP ou Composer locais), precisará primeiro instalar as dependências do projeto através de um container temporário para gerar a pasta `vendor` (onde fica localizado o script do Laravel Sail).
+
+Siga os seguintes passos após clonar o projeto:
+
+1. **Instalar dependências do Composer usando um container temporário:**
+   ```bash
+   docker run --rm \
+       -u "$(id -u):$(id -g)" \
+       -v "$(pwd):/var/www/html" \
+       -w /var/www/html \
+       laravelsail/php82-composer:latest \
+       composer install --ignore-platform-reqs
+   ```
+   *(Este comando criará a pasta `vendor/` e baixará todas as dependências necessárias de forma automatizada)*
+
+2. **Subir os containers (aplicação e banco de dados MySQL):**
+   ```bash
+   ./vendor/bin/sail up -d
+   ```
+
+3. **Executar as migrações e seeders dentro do container:**
+   ```bash
+   ./vendor/bin/sail artisan migrate --seed
+   ```
+
+4. **Criar o link simbólico de storage dentro do container:**
+   ```bash
+   ./vendor/bin/sail artisan storage:link
+   ```
+
+A aplicação estará disponível em [http://localhost](http://localhost). Para encerrar a execução, utilize `./vendor/bin/sail down`.
+
+---
+
+## Testes Automatizados
+
+O sistema conta com testes automatizados integrados (Feature Tests) que validam fluxos de autenticação, restrições e regras de validação nos formulários, upload de fotos e o correto funcionamento do ciclo de vida e eventos do Eloquent (como a exclusão automática de fotos órfãs ao atualizar ou excluir clientes).
+
+Para rodar os testes em seu ambiente local:
+```bash
+php artisan test
+```
+
+Se estiver utilizando o Docker/Sail:
+```bash
+./vendor/bin/sail test
+```
+
 ---
 
 ## Credenciais de Acesso (Testes)

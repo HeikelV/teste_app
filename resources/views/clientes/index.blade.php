@@ -51,6 +51,7 @@
                                     <td>{{ $cliente->telefono ?? 'N/A' }}</td>
                                     <td>{{ $cliente->email }}</td>
                                     <td class="text-end">
+                                        <a href="{{ route('clientes.show', $cliente) }}" class="btn btn-sm btn-outline-secondary me-1">Visualizar</a>
                                         <a href="{{ route('clientes.edit', $cliente) }}" class="btn btn-sm btn-outline-primary me-1">Editar</a>
                                         <form action="{{ route('clientes.destroy', $cliente) }}" method="POST" class="d-inline" onsubmit="return confirm('Tem certeza que deseja excluir este cliente?');">
                                             @csrf

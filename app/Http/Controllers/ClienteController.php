@@ -26,14 +26,6 @@ class ClienteController extends Controller
             'telefono' => ['required', 'string', 'max:50'],
             'email' => ['required', 'email:filter', 'max:255'],
             'foto' => ['required', 'image', 'max:2048'],
-        ], [
-            'nombre.required' => 'O campo nome completo é obrigatório.',
-            'telefono.required' => 'O campo telefone é obrigatório.',
-            'email.required' => 'O campo e-mail é obrigatório.',
-            'email.email' => 'O e-mail deve conter um domínio completo com um ponto (ex: cliente@dominio.com).',
-            'foto.required' => 'O campo foto de perfil é obrigatório.',
-            'foto.image' => 'O arquivo enviado deve ser uma imagem.',
-            'foto.max' => 'A foto de perfil não pode ser maior que 2MB.',
         ]);
 
         if ($request->hasFile('foto')) {
@@ -48,7 +40,7 @@ class ClienteController extends Controller
 
     public function show(Cliente $cliente)
     {
-        return redirect()->route('clientes.index');
+        return view('clientes.show', compact('cliente'));
     }
 
     public function edit(Cliente $cliente)
@@ -63,13 +55,6 @@ class ClienteController extends Controller
             'telefono' => ['required', 'string', 'max:50'],
             'email' => ['required', 'email:filter', 'max:255'],
             'foto' => ['nullable', 'image', 'max:2048'], // opcional para substituição
-        ], [
-            'nombre.required' => 'O campo nome completo é obrigatório.',
-            'telefono.required' => 'O campo telefone é obrigatório.',
-            'email.required' => 'O campo e-mail é obrigatório.',
-            'email.email' => 'O e-mail deve conter um domínio completo com um ponto (ex: cliente@dominio.com).',
-            'foto.image' => 'O arquivo enviado deve ser uma imagem.',
-            'foto.max' => 'A foto de perfil não pode ser maior que 2MB.',
         ]);
 
         if ($request->hasFile('foto')) {
