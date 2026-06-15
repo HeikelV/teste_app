@@ -126,3 +126,37 @@ protected static function booted()
 }
 ```
 Isso garante a integridade do armazenamento de forma automática e transparente, seja a exclusão feita pela interface web, pelo console interativo (Tinker), por seeders ou por suítes de teste.
+
+---
+
+## Modelo Relacional
+
+O modelo relacional do banco de dados deste sistema é composto pelas entidades principais descritas abaixo. A representação visual (Diagrama de Entidade-Relacionamento) foi definida utilizando **Mermaid** (que é renderizado nativamente pelo próprio GitHub):
+
+```mermaid
+erDiagram
+    USERS {
+        bigint id PK
+        string name
+        string email
+        timestamp email_verified_at
+        string password
+        string remember_token
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    CLIENTES {
+        bigint id PK
+        string nombre
+        string telefono
+        string email
+        string foto
+        timestamp created_at
+        timestamp updated_at
+    }
+```
+
+### Detalhes das Tabelas:
+- **`users`**: Registra as credenciais dos usuários que possuem acesso para autenticação no sistema.
+- **`clientes`**: Registra os dados cadastrados de cada cliente e o caminho de sua respectiva foto de perfil.
