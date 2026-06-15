@@ -160,3 +160,11 @@ erDiagram
 ### Detalhes das Tabelas:
 - **`users`**: Registra as credenciais dos usuários que possuem acesso para autenticação no sistema.
 - **`clientes`**: Registra os dados cadastrados de cada cliente e o caminho de sua respectiva foto de perfil.
+
+### Outras tabelas padrão do Laravel:
+O banco de dados também inclui tabelas auxiliares que são padrão do ecossistema do Laravel (para controle de sessões, cache e tarefas em fila):
+- **`migrations`**: Histórico e controle de versões das migrações do banco de dados.
+- **`sessions`**: Gerenciamento de sessões de usuário no banco de dados.
+- **`cache`** e **`cache_locks`**: Armazenamento de dados em cache e controle de locks.
+- **`jobs`**, **`job_batches`** e **`failed_jobs`**: Controle e rastreamento de execução de filas de tarefas em segundo plano.
+- **`password_reset_tokens`**: Controle de tokens para recuperação de senha.
